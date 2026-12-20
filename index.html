@@ -10,13 +10,13 @@
 </head>
 <body>
   <header class="app-header">
-    <div class="brand">
+    <h1 class="brand">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" width="26" height="26" focusable="false"><path d="M4 8h8a8 8 0 0 1 0 16H4Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 16h3" stroke="currentColor" stroke-width="2.5"/><circle cx="26" cy="16" r="3" fill="currentColor"/></svg>
       </span>
       <span class="brand-name">GATECRAFT</span>
       <span class="tagline">tick-based logic bench</span>
-    </div>
+    </h1>
 
     <div class="header-group presets" role="group" aria-label="Circuit presets">
       <button type="button" class="preset-btn" data-preset="sr-latch">SR-Latch</button>
@@ -28,7 +28,7 @@
       <button type="button" id="export-btn" class="tool-btn">Export JSON</button>
       <button type="button" id="import-btn" class="tool-btn">Import JSON</button>
       <button type="button" id="clear-btn" class="tool-btn tool-btn--danger">Clear</button>
-      <input type="file" id="import-input" accept=".json,application/json" hidden>
+      <input type="file" id="import-input" accept=".json,application/json" aria-label="Import circuit JSON file" hidden>
     </div>
   </header>
 
