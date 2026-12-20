@@ -465,39 +465,43 @@ input[type="range"] {
 
 /* Pins */
 
+/* Pins: a 24x24 hit target with the 14px dot drawn in ::before, so the
+   visual stays the same while the clickable area meets WCAG target size. */
+
 .pin {
   position: absolute;
-  width: 14px;
-  height: 14px;
+  width: 24px;
+  height: 24px;
   padding: 0;
-  border-radius: 50%;
-  border: 2px solid #0a0f1a;
-  background: var(--low);
+  border: 0;
+  background: transparent;
   cursor: pointer;
   z-index: 4;
-  transition: background-color 100ms ease, box-shadow 100ms ease;
 }
 
 .pin::before {
   content: "";
   position: absolute;
-  inset: -7px;
+  inset: 5px;
   border-radius: 50%;
+  border: 2px solid #0a0f1a;
+  background: var(--low);
+  transition: background-color 100ms ease, box-shadow 100ms ease;
 }
 
-.pin:hover { background: #56688a; }
+.pin:hover::before { background: #56688a; }
 
-.pin-in { left: -8px; }
-.pin-in[data-pin="a"] { top: 30%; transform: translateY(-50%); }
-.pin-in[data-pin="b"] { top: 70%; transform: translateY(-50%); }
+.pin-in { left: -13px; }
+.pin-in[data-pin="a"] { top: 25%; transform: translateY(-50%); }
+.pin-in[data-pin="b"] { top: 75%; transform: translateY(-50%); }
 .gate-node[data-pins="1"] .pin-in { top: 50%; transform: translateY(-50%); }
 
-.pin-out { right: -8px; top: 50%; transform: translateY(-50%); }
+.pin-out { right: -13px; top: 50%; transform: translateY(-50%); }
 
-.pin.is-high { background: var(--high); box-shadow: 0 0 9px rgba(184, 242, 41, 0.95); }
-.pin.is-low { background: var(--low); }
+.pin.is-high::before { background: var(--high); box-shadow: 0 0 9px rgba(184, 242, 41, 0.95); }
+.pin.is-low::before { background: var(--low); }
 
-.pin.is-pending {
+.pin.is-pending::before {
   background: var(--sky);
   box-shadow: 0 0 12px rgba(91, 200, 255, 0.95);
   animation: pending-pulse 550ms ease-in-out infinite alternate;
