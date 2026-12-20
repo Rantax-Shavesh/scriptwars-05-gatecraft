@@ -66,7 +66,7 @@ The SR-Latch preset starts at `NOR_Q.state = 1`, `NOR_Qbar.state = 0`, which is 
 
 ## Answers to the brief's questions
 
-### Q1 — Open your `stepSimulation` function and walk me through two ticks of an SR-Latch using your actual variables. What would break if you updated the wire values directly instead of using a second buffer?
+### Q1 - Open your stepSimulation function and walk me through two ticks of an SR-Latch using your actual variables. What would break in your code if you updated the wire values directly instead of using a second buffer?
 
 In the SR-Latch preset the ids are `S=1`, `R=2`, `NOR_Q=3`, `NOR_Qbar=4`, `LED_Q=5`, `LED_Qbar=6`; the wires are 7 (`R→3.a`), 8 (`4→3.b`), 9 (`S→4.a`), 10 (`3→4.b`), 11 (`3→5.a`), 12 (`4→6.a`). Start from the preset state `Q=1, Q̄=0` and click R, so `R.state = 1`:
 
@@ -136,3 +136,10 @@ python -m http.server 8000
 ```
 
 Then open http://localhost:8000 (opening `index.html` directly also works). Deploying is just pushing the folder to a GitHub Pages branch — no build step, and `.nojekyll` keeps the static files served as-is.
+
+## More Script Wars 2026 entries
+
+- [CadenceLock (Lite)](https://rantax-shavesh.github.io/scriptwars-01-cadence-lock/) - keystroke rhythm authenticator
+- [PixelReplay](https://rantax-shavesh.github.io/scriptwars-02-pixel-replay/) - 16×16 pixel studio with time-lapse replay
+- [PortalTab (2-Window)](https://rantax-shavesh.github.io/scriptwars-03-portal-tab/) - cross-window physics handoff
+- [LogStream 50K (Lite)](https://rantax-shavesh.github.io/scriptwars-04-logstream-50k/) - zero-jank virtualized log terminal
