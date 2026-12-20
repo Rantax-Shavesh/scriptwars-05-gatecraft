@@ -463,6 +463,14 @@ input[type="range"] {
 .gate-node.is-selected .node-delete,
 .node-delete:focus-visible { opacity: 1; pointer-events: auto; }
 
+/* Extend the 17px visual to a 24px hit target without moving anything. */
+.node-delete::after {
+  content: "";
+  position: absolute;
+  inset: -3.5px;
+  border-radius: 50%;
+}
+
 /* Pins */
 
 /* Pins: a 24x24 hit target with the 14px dot drawn in ::before, so the
